@@ -61,7 +61,7 @@ zap(9.26)
 def meow(d,f0):
     t=T(d);u=t/d;f=f0*(1+.35*np.sin(np.pi*u**.7))*(1-.18*u);ph=2*np.pi*np.cumsum(f)/sr;x=sum(np.sin(ph*k)/k for k in range(1,14))
     lo=bp(x,350,900);hi=bp(x,1500,3000);w=np.sin(np.pi*np.clip(u*1.1,0,1));return(lo*(.5+.5*w)+hi*w*.9)*np.sin(np.pi*u**.6)**.8
-put(10.3,meow(.75,430),.4,-.3,.25);put(11.2,meow(.4,520),.26,-.3,.25)
+put(10.3,meow(.75,430),.27,-.3,.25);put(11.2,meow(.4,520),.2,-.3,.25)
 groove(9.95,12.2,41,0);put(11.6,boing(300,700,.6),.12,.5);zap(12.26)
 # relief
 put(13.25,breath(.6,500,2200,False),.4,rv=.3)
