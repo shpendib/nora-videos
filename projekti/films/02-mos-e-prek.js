@@ -2,6 +2,7 @@
 const nora2=Nora();scene.add(nora2);extra.push(nora2);
 const stand=mesh(new RoundedBoxGeometry(.75,.14,.4,3,.05),M.woodD);scene.add(stand);extra.push(stand);
 const hatA=sock(),hatB=sock();for(const[h,n]of[[hatA,nora],[hatB,nora2]]){h.scale.setScalar(1.2);h.position.set(.3,1.18,.25);h.rotation.z=-.9;n.head.add(h)}
+const front=mesh(new T.BoxGeometry(12,3.2,.1),M.woodD,[0,-2.5,3.0]);scene.add(front);extra.push(front);
 const cat=new T.Group();for(const s of[-1,1]){const e=grp(mesh(new T.ConeGeometry(.3,.85,24),M.shade,[0,.4,0],[1,1,.5]),mesh(new T.ConeGeometry(.17,.55,20),M.shadeL,[0,.33,.1],[1,1,.4]));e.position.set(s*.62,1.0,.25);e.rotation.z=-s*.35;cat.add(e)}nora.head.add(cat);
 const spec=new T.Group();for(const s of[-1,1])spec.add(mesh(new T.TorusGeometry(.25,.035,12,40),M.green,[s*.3,.08,.68]));spec.add(cap(V(-.05,.1,.7),V(.05,.1,.7),.03,M.green));hija.h.add(spec);
 const DUR=20.5;
@@ -31,8 +32,8 @@ function C(u){const q=Math.floor(u*12+1e-6)/12;show(nora,hija,table,pw,stand);ha
  const hit=q>.42;placeWatch(.36,hit?Math.pow((q-.42)*6,2)*28:0,.95);pw.rotation.z=hit?Math.sin(q*70)*.03:0;nora.position.set(-1.25,-.1,.2);hija.position.set(1.6,.42,.6);hija.scale.setScalar(.75);
  nora.pose({hy:.45,hx:.15,lx:.35,ly:-.3,open:1,brow:.7,smile:1.2,mw:.2,L:null,R:[K(q,[0,.75],[.42,1.28]),K(q,[0,.0],[.42,.12]),K(q,[0,1.8],[.42,2.2])]});hija.set({br:0,eye:[1,1],lx:-.8,L:[-.35,.0,.8],R:[.35,.0,.8]});glow.position.set(.45,.2,3.3);glow.intensity=hit?16+Math.sin(q*50)*5:3}
 // two Noras
-function B(u){const q=Math.floor(u*12+1e-6)/12;show(nora,nora2,hija,table,pw,stand);hatA.visible=cat.visible=spec.visible=false;hatB.visible=true;bg(P.a,1.05);const s=K(u,[1.3,0],[1.6,1]);const sh=q>1.45&&q<1.75?shake(q,.05):[0,0];camAt([.05+sh[0],2.0+sh[1],14.2-s*.5],[.05,1.55,0]);
- placeWatch(.05,0,.52);glow.position.set(.05,.1,3);glow.intensity=3;const rc=K(q,[3.45,0],[4.2,1]);
+function B(u){const q=Math.floor(u*12+1e-6)/12;show(nora,nora2,hija,table,pw,stand,front);hatA.visible=cat.visible=spec.visible=false;hatB.visible=true;bg(P.a,1.05);const s=K(u,[1.3,0],[1.6,1]);const sh=q>1.45&&q<1.75?shake(q,.05):[0,0];camAt([.05+sh[0],2.0+sh[1],14.2-s*.5],[.05,1.55,0]);
+ placeWatch(.05,0,.52);pw.position.y=-.1;nora2.visible=q>=.25;glow.position.set(.05,.1,3);glow.intensity=3;const rc=K(q,[3.45,0],[4.2,1]);
  nora.scale.setScalar(.8);nora.position.set(-1.08,.05,0);nora2.scale.setScalar(.8);nora2.position.set(1.18,K(q,[.25,-3.4],[.55,.3],[.75,.05]),0);
  const w=q>1.45,turn=K(q,[.95,0],[1.35,1],[2.5,1],[2.75,.12],[3.3,.12],[3.45,.5]);const g=w&&q<3.3?K(q,[1.45,.2],[1.6,1],[3.2,.75]):0;
  const p=(m)=>({hy:m*turn*.62,lx:m*turn*.4,open:q<.7&&m>0?0:w?1.1:.95,brow:w?1.05:.1,ang:w?.25:-.05,mo:g,mw:g?.2:.18,smile:1.1,hx:rc*.15,ly:-rc*.3,L:[-.84,w?.75:-.3,1.25],R:[.84,w?.75:-.3,1.25],lean:rc*.25});
