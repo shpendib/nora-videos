@@ -1,0 +1,9 @@
+node_modules/
+*.wav
+*.mp4
+*.jpg
+main.js
+app.js
+index.html
+l.txt
+__pycache__/
