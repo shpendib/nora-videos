@@ -6,7 +6,7 @@ Statusi: `ide` → `draft` → `miratuar` → `postuar`
 | Data | Lloji | Titulli | Çka ndodh | Statusi |
 |---|---|---|---|---|
 | 2026-12-23 | Short | Ku është ora e gjyshit?! | Hija fle në çantë me orën në krahë | postuar |
-| 2026-12-25 | Short | Mos e prek orën! | Çdo prekje e kthen kohën 10 sekonda, në fund janë dy Nora | draft |
+| 2026-12-25 | Short | Mos e prek orën! | Çdo prekje e kthen kohën 10 sekonda, në fund janë dy Nora | miratuar |
 | 2026-12-27 | Episod 2 | Hija që vodhi kohën | Bashkon historinë e dy Shorts-eve me skena të reja: pse e mori hija orën | ide |
 | 2026-12-28 | Short | Kush e hëngri byrekun? | Gjurmët e errëta çojnë te fajtori i papritur | ide |
 | 2026-12-29 | Short | Nora në tavan | Graviteti kthehet përmbys | ide |
