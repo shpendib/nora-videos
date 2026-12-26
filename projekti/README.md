@@ -17,6 +17,10 @@ ffmpeg -y -f concat -i l.txt -i a.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 
 ```
 Duhen Node, ffmpeg, Python me playwright, opencv, numpy dhe scipy. Renderimi zgjat rreth 20 minuta me 2 bërthama.
 
+## Episodet (1920×1080)
+Filmi fillon me rreshtin `// FORMAT 1920x1080`; `build.sh` ia jep madhësinë `lib.js`-it (`WIDE`). Shorts-et mbeten 1080×1920.
+Skenat janë te `S1` si `[kohëzgjatja, (u,q,d)=>...]`. Fillimet e tyre duhet të përputhen me `S` te `sound/03.py`.
+
 ## Rregullat e pamjes
 - Nora: 10 vjeçe, kaçurrela të zeza, syze të gjelbra, përparëse e verdhë. Hija: mace e errët me sy të verdhë.
 - Tekst i shkurtër në shqip, me "ë" dhe "ç", dhe një rresht i vogël në anglisht. Teksti qëndron lart, y 200–560.

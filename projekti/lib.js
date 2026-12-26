@@ -1,7 +1,8 @@
 import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-const W=1080,H=1920;
+// Shorts: 1080x1920. Episodet: 1920x1080, kur filmi fillon me rreshtin "// FORMAT 1920x1080" (shih build.sh)
+const [W,H]=globalThis.FMT||[1080,1920],WIDE=W>H;
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -103,6 +104,8 @@ const wall=new T.Group();
  const win=new T.Mesh(new T.PlaneGeometry(2.7,4),new T.MeshBasicMaterial({color:0x3f6fc4}));win.position.set(4.9,3.2,.1);wall.add(win);for(const[x,y,w,h]of[[4.9,3.2,.16,4],[4.9,3.2,2.7,.16],[3.5,3.2,.25,4.3],[6.3,3.2,.25,4.3],[4.9,5.3,3,.25],[4.9,1.1,3.2,.3]])wall.add(mesh(new T.BoxGeometry(w,h,.3),M.wood,[x,y,.2]));
  for(let i=0;i<60;i++){const f=new T.Mesh(S,M.glint);f.scale.setScalar(.03+R()*.05);f.position.set(3.7+R()*2.5,1.3+R()*3.9,.15);wall.add(f)}
  for(let i=0;i<26;i++){const x=-5+R()*9,y=[-1.1,1.7,4.5][i%3];wall.add(ball([M.gold,M.bag,M.stripe,M.apron][i%4],[x,y,1],.1+R()*.12))}}
+/* wider wall for the horizontal episodes only */
+if(WIDE){[[-8.3,2.55,.8],[-5.9,2.75,1.0],[-7.4,-.2,.85],[-5.2,-.4,.65],[-8.0,5.4,.8],[-5.0,5.4,.8],[7.6,2.6,.85],[5.0,-.25,.8],[7.2,-.3,.75]].forEach(([x,y,q],i)=>{const c=clock(q,[M.wood,M.green,M.gold,M.cream,M.stripe][i%5],i,.4);c.position.set(x,y,.5);c.time(610);wall.add(c)})}
 wall.position.z=-6;
 function plate(px,py,z,dark=1,blur=9){const vis=[];scene.children.forEach(o=>{if(!o.isLight&&o!==wall){vis.push([o,o.visible]);o.visible=false}});scene.add(wall);scene.background=null;
  const l=new T.PointLight(0xffa850,140*dark,16,1.6);l.position.set(-2.6,3.2,-2.2);scene.add(l);
@@ -148,7 +151,7 @@ const hija=Hija();scene.add(hija);const pw=watch();scene.add(pw);
 
 /* 2D output with captions */
 const out=document.createElement('canvas');out.width=W;out.height=H;const g=out.getContext('2d');document.body.append(out);
-const vg=(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');const a=q.createRadialGradient(W/2,H*.47,H*.27,W/2,H*.47,H*.66);a.addColorStop(0,'rgba(8,5,16,0)');a.addColorStop(1,'rgba(8,5,16,.72)');q.fillStyle=a;q.fillRect(0,0,W,H);const b=q.createLinearGradient(0,0,0,620);b.addColorStop(0,'rgba(8,5,16,.55)');b.addColorStop(1,'rgba(8,5,16,0)');q.fillStyle=b;q.fillRect(0,0,W,620);return c})();
+const vg=(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');const a=WIDE?q.createRadialGradient(W/2,H*.48,H*.5,W/2,H*.48,H*1.12):q.createRadialGradient(W/2,H*.47,H*.27,W/2,H*.47,H*.66);a.addColorStop(0,'rgba(8,5,16,0)');a.addColorStop(1,'rgba(8,5,16,.72)');q.fillStyle=a;q.fillRect(0,0,W,H);if(WIDE)return c;const b=q.createLinearGradient(0,0,0,620);b.addColorStop(0,'rgba(8,5,16,.55)');b.addColorStop(1,'rgba(8,5,16,0)');q.fillStyle=b;q.fillRect(0,0,W,620);return c})();
 function txt(s,x,y,size,k=1,o={}){if(k<=0)return;g.save();g.translate(x,y);g.rotate(o.rot||0);g.scale(k,k);g.globalAlpha=o.a??1;g.font=`${o.w||700} ${size}px Fredoka`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=size*.2;g.strokeStyle=o.st||'#1b1024';g.strokeText(s,0,0);g.fillStyle=o.c||'#fff';g.fillText(s,0,0);g.restore()}
 
 let P;const extra=[];const all=()=>[...extra,nora,table,box,cuckoo,spring,frame,chest,...fly,hat,bag,nest,hija,pw];

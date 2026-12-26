@@ -9,7 +9,7 @@ with sync_playwright() as p:
     g=page(p);get=lambda t:base64.b64decode(g.evaluate(f'shot({t})').split(',')[1])
     if sys.argv[1]=='s':
         import cv2,numpy as np;L=[];t0=time.time()
-        for t in map(float,sys.argv[3].split(',')):L.append(cv2.resize(cv2.imdecode(np.frombuffer(get(t),np.uint8),1),(540,960),interpolation=3))
+        for t in map(float,sys.argv[3].split(',')):im=cv2.imdecode(np.frombuffer(get(t),np.uint8),1);L.append(cv2.resize(im,(im.shape[1]//2,im.shape[0]//2),interpolation=3))
         print('s/frame',(time.time()-t0)/len(L));n=int(sys.argv[4]) if len(sys.argv)>4 else 4
         while len(L)%n:L.append(L[0]*0)
         cv2.imwrite(sys.argv[2],np.vstack([np.hstack(L[i:i+n]) for i in range(0,len(L),n)]))
