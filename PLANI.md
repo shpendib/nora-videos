@@ -9,7 +9,7 @@ Statusi: `ide` → `draft` → `miratuar` → `postuar`
 | 2026-12-25 | Short | Mos e prek orën! | Çdo prekje e kthen kohën 10 sekonda, në fund janë dy Nora | miratuar |
 | 2026-12-27 | Episod 2 | Hija që vodhi kohën | Bashkon historinë e dy Shorts-eve me skena të reja: pse e mori hija orën | miratuar |
 | 2026-12-28 | Short | Kush e hëngri byrekun? | Gjurmët e errëta çojnë te fajtori i papritur | miratuar |
-| 2026-12-29 | Short | Nora në tavan | Graviteti kthehet përmbys | draft |
+| 2026-12-29 | Short | Nora në tavan | Graviteti kthehet përmbys | miratuar |
 | 2026-12-30 | Short | Dy Nora? | Cila është e vërteta? | miratuar |
 | 2027-01-04 | Short | Hija ka frikë | Nga çka fshihet hija? | ide |
 | 2027-01-05 | Short | Çorapi magjik | Pse Nora i ka çorapët ndryshe | ide |
